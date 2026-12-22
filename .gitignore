@@ -1,0 +1,35 @@
+.DS_Store
+.env*
+!.env.example
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.zip
+visual-review/
+reference-materials/
+private-assets/
+
+*.tsbuildinfo
+.vercel/
+*.pem
+*.key
+*.p12
+*.pfx
+*.sql
+*.sql.gz
+*.wpress
+
+# Local reviews, historical discovery, internal audits, owner decisions and DNS/migration materials.
+# Keep the essential repository documentation explicitly listed below.
+/docs/*
+!/docs/TECHNICAL_ARCHITECTURE.md
+!/docs/IMPLEMENTED_ROUTE_INVENTORY.md
+*.log
+*.trace
+*.har
+*.bak
+*.backup
+*.tmp
