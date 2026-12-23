@@ -6,6 +6,7 @@ import { pageContent, people, practiceDetails } from "@/lib/site-content";
 import { policies } from "@/lib/policies";
 import SiteFrame from "./SiteFrame";
 import Process from "./Process";
+import PracticeIcon from "./PracticeIcon";
 import { firmProfile } from "@/lib/home-content";
 
 function Breadcrumb({locale,route}: {locale:Locale;route:PageRoute}) {
@@ -41,7 +42,16 @@ function Practices({locale}:{locale:Locale}) {
   return <>
     <Intro locale={locale} route="practice-areas" title={p.practicesTitle} description={p.practicesIntro}/>
     <section className="practice-index" data-theme="light" aria-labelledby="practice-index-heading"><h2 id="practice-index-heading" className="section-label">{h.allServices}</h2>
-      {practices.map(service=><article className="practice-index-row" key={service.id}><h3><a href={practiceHref(locale,service.id)}>{service[locale][0]}</a></h3><p>{service[locale][1]}</p><a className="round-link" href={practiceHref(locale,service.id)} aria-label={`${p.details}: ${service[locale][0]}`}>↗</a></article>)}
+      <div className="practice-card-grid">
+        {practices.map(service=><article className="practice-card" key={service.id}>
+          <a className="practice-card-link" href={practiceHref(locale,service.id)}>
+            <PracticeIcon id={service.id}/>
+            <h3>{service[locale][0]}</h3>
+            <p>{service[locale][1]}</p>
+            <span className="practice-card-details">{p.details}<span aria-hidden="true">↗</span></span>
+          </a>
+        </article>)}
+      </div>
     </section><Process locale={locale}/><Consultation locale={locale}/>
   </>;
 }

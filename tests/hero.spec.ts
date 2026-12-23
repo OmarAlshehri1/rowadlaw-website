@@ -22,11 +22,19 @@ for (const locale of ["ar", "en"] as const) {
       expect(bounds.width).toBe(width);
       expect(bounds.height).toBeGreaterThanOrEqual(height);
       expect(bounds.y).toBe(0);
-      await expect(page.locator(".cinematic-cta")).toBeInViewport();
+      await expect(page.locator(".cinematic-cta, .cinematic-kicker")).toHaveCount(0);
+      await expect(page.locator(".cinematic-bottom a")).toBeInViewport();
       const photo=page.locator(".cinematic-photo img");
       expect(await photo.evaluate(image => (image as HTMLImageElement).currentSrc)).toContain("hero-ar.webp");
       if(locale==="ar") expect(await page.locator("h1").evaluate(el=>getComputedStyle(el).fontFamily)).toContain("Almarai");
+      const first = (await page.locator(".headline-mask").first().boundingBox())!;
+      const second = (await page.locator(".headline-mask").last().boundingBox())!;
+      expect(second.y).toBeGreaterThan(first.y);
+      expect(second.x).toBeGreaterThanOrEqual(0);
+      expect(second.x + second.width).toBeLessThanOrEqual(width + 1);
       if(width>=1024){
+        await expect(page.locator(".header .contact-action")).toBeVisible();
+        expect(Math.min(first.x+first.width,second.x+second.width)).toBeLessThanOrEqual(Math.max(first.x,second.x));
         await expect(page.locator(".desktop-nav a")).toHaveCount(5);
         await expect(page.locator(".desktop-nav")).toBeVisible();
         await expect(page.locator(".header .menu-trigger")).toBeHidden();
@@ -42,7 +50,8 @@ for (const locale of ["ar", "en"] as const) {
       await expect(page.locator("#about-heading")).toBeInViewport();
       await scrollHero(page,0);
       expect(await page.evaluate(()=>window.scrollY)).toBe(0);
-      await expect(page.locator(".cinematic-cta")).toBeInViewport();
+      await expect(page.locator(".cinematic-cta, .cinematic-kicker")).toHaveCount(0);
+      await expect(page.locator(".cinematic-bottom a")).toBeInViewport();
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
     });
   }
@@ -124,7 +133,7 @@ test("mobile touch opens navigation and service destinations in both languages",
     await expect(page.locator("dialog")).toBeVisible();
     await page.locator(`dialog a[href="${route === "/" ? "" : "/en"}/practice-areas"]`).tap();
     await expect(page.locator("dialog")).not.toBeVisible();
-    await expect(page.locator(".practice-index-row")).toHaveCount(12);
+    await expect(page.locator(".practice-card")).toHaveCount(12);
     await page.goto(route);
     await page.locator(`.category-links a[href="${route === "/" ? "" : "/en"}/practice-areas/litigation"]`).tap();
     await expect(page).toHaveURL(/\/practice-areas\/litigation$/);

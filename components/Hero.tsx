@@ -4,12 +4,10 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { content, type Locale } from "@/lib/content";
-import { pageContent } from "@/lib/site-content";
-import { localHref } from "@/lib/routes";
 import { consumeLocalePosition } from "@/lib/navigation";
 
 export default function Hero({ locale }: { locale: Locale }) {
-  const t = content[locale], p = pageContent[locale];
+  const t = content[locale];
   const hero = useRef<HTMLElement>(null);
   const pendingRestore = useRef<string | null | undefined>(undefined);
   useLayoutEffect(() => {
@@ -45,9 +43,7 @@ export default function Hero({ locale }: { locale: Locale }) {
     <div className="cinematic-photo" aria-hidden="true"><picture><img {...desktop} loading="eager" alt=""/></picture></div>
     <div className="cinematic-overlay" aria-hidden="true"/>
     <div className="cinematic-copy">
-      <p className="cinematic-kicker"><span className="gold-rule"/>{t.introduction}</p>
       <h1 id="hero-heading">{[t.heading[0], t.heading.slice(1).join(" ")].map((line,i) => <span className="headline-mask" key={line}><span className={i === 1 ? "headline-line accent-line" : "headline-line"}>{line}</span></span>)}</h1>
-      <a className="solid-cta cinematic-cta" href={localHref(locale,"contact")}>{p.consult}<span aria-hidden="true">↗</span></a>
     </div>
     <div className="cinematic-bottom"><span>{t.location}</span><a href="#about">{t.scroll}<span className="down-arrow" aria-hidden="true">↓</span></a></div>
   </section>;

@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { practices } from "../lib/content";
 import { routeMetadata } from "../lib/metadata";
-import { localHref, routes, siteOrigin } from "../lib/routes";
+import { localHref, practiceHref, routes, siteOrigin } from "../lib/routes";
 
 for(const locale of ["ar","en"] as const) {
  for(const route of routes) {
@@ -23,10 +24,23 @@ for(const locale of ["ar","en"] as const) {
    const localLinks=await page.locator("a[href]").evaluateAll(links=>links.map(link=>link.getAttribute("href")!).filter(href=>href.startsWith("/")));
    const valid=new Set(routes.flatMap(route=>[localHref("ar",route),localHref("en",route)]));
    for(const link of localLinks)expect(valid.has(link.split("#")[0])).toBe(true);
+   if(route==="practice-areas"){
+    const cards=page.locator(".practice-card");
+    await expect(cards).toHaveCount(practices.length);
+    for(const [index,service] of practices.entries()){
+     await expect(cards.nth(index).locator("h3")).toHaveText(service[locale][0]);
+     await expect(cards.nth(index).locator("p")).toHaveText(service[locale][1]);
+     await expect(cards.nth(index).locator("a")).toHaveAttribute("href",practiceHref(locale,service.id));
+    }
+   }
    for(const [width,height] of [[1440,900],[768,1024],[390,844]]) {
     await page.setViewportSize({width,height});
     await page.waitForTimeout(150);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+    if(route==="practice-areas"){
+     const columns=await page.locator(".practice-card-grid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
+     expect(columns).toBe(width>=1024?3:width>600?2:1);
+    }
    }
    await expect(page.locator(".header .language")).toHaveAttribute("href",localHref(locale==="ar"?"en":"ar",route));
   });
@@ -65,7 +79,8 @@ test("cinematic hero scrolls naturally on this browser",async({page})=>{
  await page.evaluate(()=>window.scrollTo(0,document.querySelector<HTMLElement>(".cinematic-hero")!.offsetHeight*1.05));
  await expect(page.locator("#about-heading")).toBeInViewport();
  await page.evaluate(()=>window.scrollTo(0,0));
- await expect(page.locator(".cinematic-cta")).toBeInViewport();
+ await expect(page.locator(".cinematic-cta, .cinematic-kicker")).toHaveCount(0);
+ await expect(page.locator(".cinematic-bottom a")).toBeInViewport();
 });
 
 test("unique titles and descriptions within each language",()=>{for(const locale of ["ar","en"] as const){const metadata=routes.map(route=>routeMetadata(locale,route));expect(new Set(metadata.map(item=>item.title)).size).toBe(routes.length);expect(new Set(metadata.map(item=>item.description)).size).toBe(routes.length);}});
