@@ -53,7 +53,7 @@ export default function Header({locale, route = ""}: {locale: Locale; route?: Pa
   }, [open]);
   return <>
     <header className={`header${overHero ? " header-over-hero" : ""}`}>
-      <a className="brand" href={t.homeHref} aria-label={t.name}><Image src={locale === "ar" ? "/images/logo.png" : "/images/logo-en.png"} alt={t.name} width={240} height={72} priority/></a>
+      <a className="brand" href={t.homeHref} aria-label={t.name}><Image src={locale === "ar" ? "/images/logo.png" : "/images/logo-en.png"} alt={t.name} width={240} height={locale === "ar" ? 77 : 86} priority/></a>
       <nav className="desktop-nav" aria-label={h.navigation}>{links.map(link => <a key={link.route} href={localHref(locale,link.route)} aria-current={current(link.route)}>{link.label}</a>)}</nav>
       <div className="header-actions">
         <a className="language" href={switchHref} onClick={route === "" ? preserveLocalePosition : undefined} lang={otherLocale(locale)}>{t.switchLabel}</a>
@@ -62,7 +62,7 @@ export default function Header({locale, route = ""}: {locale: Locale; route?: Pa
       </div>
     </header>
     <dialog ref={dialog} id="navigation-dialog" className="navigation-dialog" aria-label={t.menu} onCancel={event => {event.preventDefault(); setOpen(false);}}>
-      <div className="menu-top"><Image src={locale === "ar" ? "/images/logo.png" : "/images/logo-en.png"} alt={t.name} width={240} height={72}/><button className="menu-trigger" onClick={() => setOpen(false)}>{t.close}<span aria-hidden="true">×</span></button></div>
+      <div className="menu-top"><Image src={locale === "ar" ? "/images/logo.png" : "/images/logo-en.png"} alt={t.name} width={240} height={locale === "ar" ? 77 : 86}/><button className="menu-trigger" onClick={() => setOpen(false)}>{t.close}<span aria-hidden="true">×</span></button></div>
       <div className="menu-content">
         <nav aria-label={t.menu}>{links.map(link => <a key={link.route} href={localHref(locale,link.route)} aria-current={current(link.route)} onClick={() => setOpen(false)}>{link.label}<span aria-hidden="true">↗</span></a>)}<a className="menu-language" lang={otherLocale(locale)} href={switchHref} onClick={route === "" ? preserveLocalePosition : undefined}>{t.switchLabel}</a></nav>
         <figure><BrandSculpture/><figcaption>{t.location}</figcaption></figure>

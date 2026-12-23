@@ -10,7 +10,7 @@ export default function Footer({locale, route = ""}: {locale: Locale; route?: Pa
   return <footer id="footer" data-theme="dark" className="site-footer">
     <div className="footer-grid">
       <div className="footer-brand">
-        <a href={t.homeHref}><Image src={locale === "ar" ? "/images/logo.png" : "/images/logo-en.png"} width={280} height={100} alt={t.name}/></a>
+        <a href={t.homeHref}><Image src={locale === "ar" ? "/images/logo.png" : "/images/logo-en.png"} width={280} height={locale === "ar" ? 90 : 100} alt={t.name}/></a>
         <p className="footer-statement">{profile.footerStatement}</p><p>{t.address}<br/>{t.location}</p>
         <a className="footer-language" lang={otherLocale(locale)} href={localHref(otherLocale(locale),route)} onClick={route === "" ? preserveLocalePosition : undefined}>{t.switchLabel} ↗</a>
       </div>

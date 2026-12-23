@@ -7,7 +7,7 @@ import { pageContent } from "@/lib/site-content";
 export default function NotFoundPage({ locale }: { locale: Locale }) {
   const t = content[locale], p = pageContent[locale];
   return <main className="not-found-page" id="main">
-    <Image src={locale === "ar" ? "/images/logo.png" : "/images/logo-en.png"} alt={t.name} width={240} height={77}/>
+    <Image src={locale === "ar" ? "/images/logo.png" : "/images/logo-en.png"} alt={t.name} width={240} height={locale === "ar" ? 77 : 86}/>
     <p>404</p>
     <h1>{p.notFound}</h1>
     <p>{p.notFoundBody}</p>
