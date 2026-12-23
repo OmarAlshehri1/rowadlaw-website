@@ -5,6 +5,8 @@ import { localHref, routes } from "../lib/routes";
 test("indexing is production-only and opt-in", () => {
   expect(mayIndex({NODE_ENV:"development",ROWAD_ALLOW_INDEXING:"true"})).toBe(false);
   expect(mayIndex({NODE_ENV:"production",VERCEL_ENV:"preview",ROWAD_ALLOW_INDEXING:"true"})).toBe(false);
+  expect(mayIndex({NODE_ENV:"production",ROWAD_ALLOW_INDEXING:"true"})).toBe(false);
+  expect(mayIndex({NODE_ENV:"production",VERCEL_ENV:"development",ROWAD_ALLOW_INDEXING:"true"})).toBe(false);
   expect(mayIndex({NODE_ENV:"production",VERCEL_ENV:"production"})).toBe(false);
   expect(mayIndex({NODE_ENV:"production",VERCEL_ENV:"production",ROWAD_ALLOW_INDEXING:"true"})).toBe(true);
 });
@@ -22,6 +24,10 @@ test("security headers, direct redirects and branded locale errors", async ({ re
       expect(headers["permissions-policy"]).toContain("camera=()");
       expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
       expect(headers["x-robots-tag"]).toContain("noindex");
+      if(process.env.PLAYWRIGHT_EXPECT_INDEXING === "true") {
+        const canonical = await request.get(localHref(locale,route), {headers:{Host:"rowadlaw.sa"}});
+        expect(canonical.headers()["x-robots-tag"]).toBeUndefined();
+      }
       if(process.env.PLAYWRIGHT_BASE_URL) {
         expect(headers["strict-transport-security"]).toContain("max-age=");
         expect(headers["content-security-policy"]).not.toContain("'unsafe-eval'");

@@ -13,7 +13,7 @@ for(const locale of ["ar","en"] as const) {
    await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href",siteOrigin+path);
    await expect(page.locator("link[hreflang='ar-SA']")).toHaveAttribute("href",siteOrigin+localHref("ar",route));
    await expect(page.locator("link[hreflang=en]")).toHaveAttribute("href",siteOrigin+localHref("en",route));
-   await expect(page.locator("meta[name=robots]")).toHaveAttribute("content",/noindex/);
+   await expect(page.locator("meta[name=robots]")).toHaveAttribute("content",process.env.PLAYWRIGHT_EXPECT_INDEXING === "true" ? /^index, follow$/ : /noindex/);
    await expect(page.locator("meta[property='og:title']")).toHaveAttribute("content",/.+/);
    await expect(page.locator("meta[name=description]")).toHaveAttribute("content",/.+/);
    const schema=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(node=>JSON.parse(node.textContent??"{}")));
@@ -50,7 +50,10 @@ test("equivalent service navigation, legacy redirect and branded 404",async({pag
 test("sitemap and robots",async({request})=>{
  const map=await request.get("/sitemap.xml");expect(map.status()).toBe(200);
  const xml=await map.text();for(const route of routes)for(const locale of ["ar","en"] as const)expect(xml).toContain(siteOrigin+localHref(locale,route));
- const robots=await request.get("/robots.txt");expect(await robots.text()).toContain("Disallow: /");
+ const robots=await request.get("/robots.txt");
+ const body=await robots.text();
+ if(process.env.PLAYWRIGHT_EXPECT_INDEXING === "true"){expect(body).toContain("Allow: /");expect(body).toContain("Sitemap: "+siteOrigin+"/sitemap.xml");}
+ else expect(body).toContain("Disallow: /");
 });
 test("cinematic hero scrolls naturally on this browser",async({page})=>{
  await page.goto("/");
@@ -85,7 +88,7 @@ test("published contact endpoints and complete team roster in both languages",as
 });
 
 test("legacy trailing-slash URLs redirect directly to canonical destinations",async({request})=>{
- for(const [source,destination] of [["/about-us/","/team"],["/en/about-us/","/en/team"],["/practice-areas/","/practice-areas"],["/contact/","/contact"],["/terms-and-conditions/","/terms-and-conditions"],["/privacy-policy/","/privacy-policy"]]){
+ for(const [source,destination] of [["/sitemap.rss","/sitemap.xml"],["/about-us/","/team"],["/en/about-us/","/en/team"],["/practice-areas/","/practice-areas"],["/contact/","/contact"],["/terms-and-conditions/","/terms-and-conditions"],["/privacy-policy/","/privacy-policy"]]){
   const response=await request.get(source,{maxRedirects:0});
   expect(response.status()).toBe(308);
   expect(response.headers()["location"]).toBe(destination);

@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { mayIndex } from "./lib/config";
+import { mayIndex, siteOrigin } from "./lib/config";
 
 const production = process.env.NODE_ENV === "production";
 const csp = [
@@ -39,10 +39,16 @@ const config: NextConfig = {
         ...(production ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : []),
         ...(!mayIndex() ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
       ],
-    }];
+    }, ...(mayIndex() ? [{
+      source: "/:path*",
+      missing: [{ type: "host" as const, value: new URL(siteOrigin).hostname.replaceAll(".", "\\.") }],
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }] : [])];
   },
   async redirects() {
     return [
+      { source: "/sitemap.rss", destination: "/sitemap.xml", permanent: true },
+      { source: "/sitemap.rss/", destination: "/sitemap.xml", permanent: true },
       { source: "/about-us", destination: "/team", permanent: true },
       { source: "/en/about-us", destination: "/en/team", permanent: true },
       { source: "/about-us/", destination: "/team", permanent: true },
