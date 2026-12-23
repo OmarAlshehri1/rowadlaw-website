@@ -24,6 +24,7 @@ for (const locale of ["ar", "en"] as const) {
 }
 
 test("keyboard skip link and modal semantics", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
   await page.goto("/en");
   await page.keyboard.press("Tab");
   await expect(page.locator(".skip-link")).toBeFocused();

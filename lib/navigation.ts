@@ -6,20 +6,18 @@ export function consumeLocalePosition() {
     sessionStorage.removeItem(positionKey);
     return position;
   } catch {
-    // Browsers can block storage. The normal page navigation still works.
     return null;
   }
 }
 
 export function preserveLocalePosition() {
-  const hero = document.querySelector<HTMLElement>(".hero-track");
+  const hero = document.querySelector<HTMLElement>(".cinematic-hero");
   if (!hero) return;
-  const range = hero.offsetHeight - window.innerHeight;
   let position: string;
-  if (range > 0 && window.scrollY <= range) {
-    position = String(Math.min(1, Math.max(0, window.scrollY / range)));
+  if (window.scrollY < hero.offsetHeight) {
+    position = String(Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight)));
   } else {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("#about, #services, #approach, #team, #contact, #footer"));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("#about, #achievements, #identity, #services, #approach, #testimonials, #contact, #footer"));
     const current = sections.findLast(section => section.getBoundingClientRect().top <= window.innerHeight / 2);
     position = current?.id ?? "about";
   }

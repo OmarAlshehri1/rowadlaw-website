@@ -4,79 +4,51 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { content, type Locale } from "@/lib/content";
+import { pageContent } from "@/lib/site-content";
+import { localHref } from "@/lib/routes";
 import { consumeLocalePosition } from "@/lib/navigation";
 
-export default function Hero({locale}: {locale: Locale}) {
-  const t = content[locale];
-  const track = useRef<HTMLElement>(null);
+export default function Hero({ locale }: { locale: Locale }) {
+  const t = content[locale], p = pageContent[locale];
+  const hero = useRef<HTMLElement>(null);
+  const pendingRestore = useRef<string | null | undefined>(undefined);
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    const section = track.current;
+    const section = hero.current;
     if (!section) return;
-    const restore = consumeLocalePosition();
-    const stage = section.querySelector<HTMLElement>(".hero-stage")!;
+    if (pendingRestore.current === undefined) pendingRestore.current = consumeLocalePosition();
+    const restore = pendingRestore.current;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const frame = section.querySelector<HTMLElement>(".hero-frame")!;
-      const copy = section.querySelector<HTMLElement>(".hero-copy")!;
-      const photo = section.querySelector<HTMLElement>(".hero-photo")!;
-      const footer = section.querySelector<HTMLElement>(".hero-bottom")!;
-      const timeline = gsap.timeline({scrollTrigger: {trigger: section, start: "top top", end: "bottom bottom", scrub: 0.25, invalidateOnRefresh: true}});
-      timeline.to(copy, {scale: 0.89, y: -12, duration: 0.32, ease: "none"}, 0);
-      timeline.to(copy, {opacity: 0, y: -38, duration: 0.23, ease: "power1.inOut"}, 0.23);
-      timeline.to(footer, {autoAlpha: 0, duration: 0.25}, 0);
-      timeline.fromTo(frame, {"--opening": 0}, {"--opening": 0.27, duration: 0.39, ease: "none"}, 0.02);
-      timeline.to(frame, {"--opening": 1, duration: 0.49, ease: "none"}, 0.41);
-      timeline.to(photo, {scale: 1, duration: 0.84, ease: "none"}, 0.06);
-      timeline.to({}, {duration: 0.18});
-      let range = section.offsetHeight - stage.offsetHeight;
-      let resizeFrame = 0;
-      const resize = () => {
-        const progress = range > 0 ? window.scrollY / range : 0;
-        cancelAnimationFrame(resizeFrame);
-        resizeFrame = requestAnimationFrame(() => {
-          range = section.offsetHeight - stage.offsetHeight;
-          if (progress >= 0 && progress <= 1) window.scrollTo(0, progress * range);
-          ScrollTrigger.refresh();
-        });
-      };
-      window.addEventListener("resize", resize);
-      return () => {
-        timeline.kill();
-        cancelAnimationFrame(resizeFrame);
-        window.removeEventListener("resize", resize);
-      };
+      const image = section.querySelector<HTMLElement>(".cinematic-photo");
+      const copy = section.querySelector<HTMLElement>(".cinematic-copy");
+      const trigger = { trigger: section, start: "top top", end: "bottom top", scrub: 0.45, invalidateOnRefresh: true };
+      gsap.to(image, { yPercent: 7, scale: 1.06, ease: "none", scrollTrigger: trigger });
+      gsap.to(copy, { y: -18, ease: "none", scrollTrigger: trigger });
     });
-    let restoreFrame = 0;
-    if (restore !== null) {
-      restoreFrame = requestAnimationFrame(() => {
-        if (Number.isNaN(Number(restore))) document.getElementById(restore)?.scrollIntoView();
-        else if (Number(restore) >= 0 && Number(restore) <= 1) window.scrollTo(0, Number(restore) * Math.max(0, section.offsetHeight - stage.offsetHeight));
-        ScrollTrigger.refresh();
-      });
-    }
-    return () => {
-      cancelAnimationFrame(restoreFrame);
-      mm.revert();
-    };
+    const restoreFrame = restore === null ? 0 : requestAnimationFrame(() => {
+      pendingRestore.current = null;
+      const progress = Number(restore);
+      if (Number.isFinite(progress) && progress >= 0 && progress <= 1) {
+        window.scrollTo(0, progress * section.offsetHeight);
+      } else {
+        document.getElementById(restore)?.scrollIntoView();
+      }
+      ScrollTrigger.refresh();
+    });
+    return () => { cancelAnimationFrame(restoreFrame); mm.revert(); };
   }, [locale]);
-  const common = {alt: t.photoAlt, fill: true, sizes: "100vw", fetchPriority: "high" as const};
-  const desktop = getImageProps({...common, src: locale === "ar" ? "/images/hero-ar.webp" : "/images/hero-en.webp"}).props;
-  const mobile = getImageProps({...common, src: "/images/hero-ar-mobile.webp", sizes: "(max-width: 768px) 100vw, 768px"}).props;
-  return <section ref={track} className="hero-track" aria-labelledby="hero-heading">
-    <div className="hero-stage">
-      <div className="hero-frame">
-        <div className="hero-photo"><picture>
-          {locale === "ar" && <source media="(max-width: 768px)" srcSet={mobile.srcSet} sizes={mobile.sizes}/>}
-          {/* The optimized picture source provides art direction across breakpoints. */}
-          <img {...desktop} loading="eager" alt={locale === "ar" ? "ميزان العدالة الذهبي في مشهد قانوني" : t.photoAlt}/>
-        </picture></div>
-      </div>
-      <div className="hero-copy">
-        <p className="hero-kicker"><span className="gold-rule"/>{t.introduction}</p>
-        <h1 id="hero-heading">{t.heading.map((line,i) => <span className={i === 2 ? "accent-line" : ""} key={line}>{line}</span>)}</h1>
-      </div>
-      <div className="hero-bottom"><span>{t.location}</span><a href="#about">{t.scroll}<span className="down-arrow" aria-hidden="true">↓</span></a></div>
+
+  const common = { alt: "", fill: true, sizes: "100vw", fetchPriority: "high" as const };
+  const desktop = getImageProps({ ...common, src: "/images/hero-ar.webp" }).props;
+  return <section ref={hero} className="cinematic-hero" data-theme="dark" aria-labelledby="hero-heading">
+    <div className="cinematic-photo" aria-hidden="true"><picture><img {...desktop} loading="eager" alt=""/></picture></div>
+    <div className="cinematic-overlay" aria-hidden="true"/>
+    <div className="cinematic-copy">
+      <p className="cinematic-kicker"><span className="gold-rule"/>{t.introduction}</p>
+      <h1 id="hero-heading">{[t.heading[0], t.heading.slice(1).join(" ")].map((line,i) => <span className="headline-mask" key={line}><span className={i === 1 ? "headline-line accent-line" : "headline-line"}>{line}</span></span>)}</h1>
+      <a className="solid-cta cinematic-cta" href={localHref(locale,"contact")}>{p.consult}<span aria-hidden="true">↗</span></a>
     </div>
+    <div className="cinematic-bottom"><span>{t.location}</span><a href="#about">{t.scroll}<span className="down-arrow" aria-hidden="true">↓</span></a></div>
   </section>;
 }

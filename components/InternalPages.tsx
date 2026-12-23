@@ -1,9 +1,12 @@
 import Image from "next/image";
+import BrandSculpture from "./BrandSculpture";
 import { content, homepage, practices, phones, phoneLabels, social, type Locale } from "@/lib/content";
 import { findPractice, localHref, mapHref, pageLabel, practiceHref, siteOrigin, type MainPage, type PageRoute } from "@/lib/routes";
 import { pageContent, people, practiceDetails } from "@/lib/site-content";
 import { policies } from "@/lib/policies";
 import SiteFrame from "./SiteFrame";
+import Process from "./Process";
+import { firmProfile } from "@/lib/home-content";
 
 function Breadcrumb({locale,route}: {locale:Locale;route:PageRoute}) {
   const isPractice=route.startsWith("practice-areas/");
@@ -27,9 +30,9 @@ function Consultation({locale}:{locale:Locale}) {
 function About({locale}:{locale:Locale}) {
   const p=pageContent[locale], t=content[locale], h=homepage[locale];
   return <>
-    <section className="about-opening" data-theme="dark"><Breadcrumb locale={locale} route="about"/><div className="about-opening-grid"><div><h1 className="page-title" data-line-reveal>{p.aboutTitle}</h1><p>{p.aboutIntro}</p></div><figure className="about-wide"><Image src="/images/hero-en.webp" alt={t.menuPhotoAlt} fill sizes="(max-width: 768px) 100vw, 55vw" priority/></figure></div></section>
-    <section className="about-purpose" data-theme="light"><div className="section-label"><span className="gold-rule"/>{t.about}</div><h2 className="display-heading" data-line-reveal>{t.statement}</h2><div className="purpose-grid">{[[p.mission,p.missionText],[p.vision,p.visionText],[p.values,p.valuesText]].map(([title,body])=><article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div></section>
-    <section className="about-method" id="approach" data-theme="light"><figure className="about-method-image"><Image src="/images/office.webp" alt={t.officeAlt} fill sizes="(max-width: 768px) 100vw, 38vw"/></figure><div><h2 className="display-heading" data-line-reveal>{h.approachHeading}</h2><p className="section-lead">{h.approachIntro}</p><a className="text-link" href={localHref(locale,"practice-areas")}>{h.services} ↗</a><br/><a className="text-link" href={localHref(locale,"team")}>{p.fullTeam} ↗</a></div></section>
+    <section className="about-opening" data-theme="dark"><Breadcrumb locale={locale} route="about"/><div className="about-opening-grid"><div><h1 className="page-title" data-line-reveal>{p.aboutTitle}</h1><p>{firmProfile[locale].introduction}</p></div><BrandSculpture/></div></section>
+    <section className="about-purpose" data-theme="light"><div className="section-label"><span className="gold-rule"/>{t.about}</div><h2 className="display-heading" data-line-reveal>{firmProfile[locale].identityTitle}</h2><p className="section-lead">{firmProfile[locale].identityIntro}</p><div className="purpose-grid">{[[p.mission,p.missionText],[p.vision,p.visionText],[p.values,p.valuesText]].map(([title,body])=><article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div></section>
+    <section className="about-method" id="approach" data-theme="light"><div><h2 className="display-heading" data-line-reveal>{h.approachHeading}</h2><p className="section-lead">{h.approachIntro}</p><a className="text-link" href={localHref(locale,"practice-areas")}>{h.services} ↗</a><br/><a className="text-link" href={localHref(locale,"team")}>{p.fullTeam} ↗</a></div></section>
     <Consultation locale={locale}/>
   </>;
 }
@@ -39,16 +42,14 @@ function Practices({locale}:{locale:Locale}) {
     <Intro locale={locale} route="practice-areas" title={p.practicesTitle} description={p.practicesIntro}/>
     <section className="practice-index" data-theme="light" aria-labelledby="practice-index-heading"><h2 id="practice-index-heading" className="section-label">{h.allServices}</h2>
       {practices.map(service=><article className="practice-index-row" key={service.id}><h3><a href={practiceHref(locale,service.id)}>{service[locale][0]}</a></h3><p>{service[locale][1]}</p><a className="round-link" href={practiceHref(locale,service.id)} aria-label={`${p.details}: ${service[locale][0]}`}>↗</a></article>)}
-    </section><Consultation locale={locale}/>
+    </section><Process locale={locale}/><Consultation locale={locale}/>
   </>;
 }
 function Practice({locale,slug}:{locale:Locale;slug:string}) {
   const service=findPractice(slug)!;const detail=practiceDetails[service.id], p=pageContent[locale];
-  const office=["companies","finance","government"].includes(service.id);
-  const legal=["litigation","arbitration","debt"].includes(service.id);
-  const image=office?"/images/office.webp":legal?"/images/hero-ar-mobile.webp":service.id==="contracts"?"/images/hero-en.webp":null;
+  const emblem = ["companies","finance","government","litigation","arbitration","debt","contracts"].includes(service.id);
   return <>
-    <section className="service-opening" data-theme="dark"><Breadcrumb locale={locale} route={`practice-areas/${slug}`}/><div className={`service-opening-grid${image?"":" service-opening-text"}`}><div><h1 className="page-title" data-line-reveal>{service[locale][0]}</h1><p>{detail[locale].intro}</p><a className="solid-cta" href={localHref(locale,"contact")}>{p.consult} ↗</a></div>{image && <figure className="service-image"><Image src={image} alt={office?content[locale].officeAlt:legal?locale==="ar"?"ميزان العدالة ومطرقة على مكتب":"Scales of justice and gavel on a desk":locale==="ar"?"مكتب يحمل شعار رواد النجاح":"Office with the Rowad Law emblem"} fill sizes="(max-width: 768px) 85vw, 32vw" priority/></figure>}</div></section>
+    <section className="service-opening" data-theme="dark"><Breadcrumb locale={locale} route={`practice-areas/${slug}`}/><div className={`service-opening-grid${emblem?"":" service-opening-text"}`}><div><h1 className="page-title" data-line-reveal>{service[locale][0]}</h1><p>{service[locale][1]}</p><a className="solid-cta" href={localHref(locale,"contact")}>{p.consult} ↗</a></div>{emblem && <BrandSculpture/>}</div></section>
     <section className="service-scope" data-theme="light"><h2 className="display-heading" data-line-reveal>{p.scope}</h2><ul>{detail[locale].scope.map(item=><li key={item}>{item}</li>)}</ul></section>
     <section className="related-services" data-theme="light"><h2>{p.related}</h2><div>{detail.related.map(id=>{const item=practices.find(v=>v.id===id)!;return <a href={practiceHref(locale,id)} key={id}>{item[locale][0]} <span aria-hidden="true">↗</span></a>})}</div><a className="text-link" href={localHref(locale,"practice-areas")}>{p.back} ↗</a></section><Consultation locale={locale}/>
   </>;
@@ -57,8 +58,15 @@ function Team({locale}:{locale:Locale}) {
   const p=pageContent[locale]; const roleIndex=locale==="ar"?1:2;
   return <>
     <Intro locale={locale} route="team" title={p.teamTitle} description={p.teamIntro}/>
-    <section className="team-feature" data-theme="light"><figure><div className="team-feature-photo"><Image src="/images/chairman.webp" alt={people[0][0]} lang="ar" fill sizes="(max-width: 768px) 88vw, 32vw" loading="eager" fetchPriority="high"/></div><figcaption lang="ar" dir="rtl">{people[0][0]}</figcaption></figure><div><div className="section-label"><span className="gold-rule"/>{p.leadership}</div><h2 lang="ar" dir="rtl">{people[0][0]}</h2><p>{people[0][roleIndex]}</p><div className="partners">{people.slice(1,3).map(person=><article key={person[0]}><h3 lang="ar" dir="rtl">{person[0]}</h3><p>{person[roleIndex]}</p></article>)}</div></div></section>
-    <section className="team-directory" data-theme="light"><h2 className="display-heading" data-line-reveal>{p.lawyers}</h2><div>{people.slice(3).map(person=><article key={person[0]}><h3 lang="ar" dir="rtl">{person[0]}</h3><p>{person[roleIndex]}</p></article>)}</div></section><Consultation locale={locale}/>
+    <section className="team-grid-section" data-theme="light" aria-labelledby="team-grid-heading">
+      <h2 id="team-grid-heading" className="display-heading">{p.lawyers}</h2>
+      <div className="team-grid">{people.map((person,index)=><article className="team-card" key={person[0]}>
+        <div className={`team-card-visual${index===0?" team-card-portrait":""}`}>
+          {index===0?<Image src="/images/chairman.webp" alt={person[0]} lang="ar" fill sizes="(max-width: 600px) 85vw, (max-width: 1023px) 45vw, 25vw"/>:<Image src="/images/emblem-gold.svg" alt="" width={180} height={180}/>}
+        </div>
+        <div className="team-card-copy"><h3 lang="ar" dir="rtl">{person[0]}</h3><p>{person[roleIndex]}</p></div>
+      </article>)}</div>
+    </section><Consultation locale={locale}/>
   </>;
 }
 function Contact({locale}:{locale:Locale}) {
@@ -69,7 +77,7 @@ function Contact({locale}:{locale:Locale}) {
         <div className="contact-directory-links"><h2>{p.consult}</h2>{phones.map((phone,i)=><article key={phone}><a href={`tel:+${phone}`}><small>{h.call}</small><span dir="ltr">{phoneLabels[i]}</span></a><a className="whatsapp-link" href={`https://wa.me/${phone}`} aria-label={`${h.whatsapp} ${phoneLabels[i]}`} rel="noopener noreferrer">{h.whatsapp} ↗</a></article>)}</div>
       </div>
     </section>
-    <section className="contact-location" data-theme="dark"><figure><Image src="/images/hero-en.webp" alt={locale==="ar"?"مكتب يحمل شعار رواد النجاح":t.photoAlt} fill sizes="(max-width: 768px) 100vw, 60vw"/></figure><div><h2 className="display-heading">{h.office}</h2><p>{t.address}<br/>{t.location}</p><a className="solid-cta" href={mapHref} rel="noopener noreferrer">{p.directions} ↗</a><h3>{h.follow}</h3><div className="contact-social">{social.map(([name,url])=><a key={name} href={url} rel="noopener noreferrer">{name} ↗</a>)}</div></div></section>
+    <section className="contact-location" data-theme="dark"><div><h2 className="display-heading">{h.office}</h2><p>{t.address}<br/>{t.location}</p><a className="solid-cta" href={mapHref} rel="noopener noreferrer">{p.directions} ↗</a></div><div className="contact-location-social"><h3>{h.follow}</h3><div className="contact-social">{social.map(([name,url])=><a key={name} href={url} rel="noopener noreferrer">{name} ↗</a>)}</div></div></section>
   </>;
 }
 function Policy({locale,route}:{locale:Locale;route:keyof typeof policies}) {

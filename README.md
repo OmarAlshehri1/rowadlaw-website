@@ -1,6 +1,6 @@
 # Rowad Law bilingual website
 
-Arabic-first Next.js App Router site with 38 public routes in Arabic and English.
+Arabic-first Next.js App Router site with 38 public routes in Arabic and English, a cinematic photographic homepage and self-hosted Almarai Arabic typography.
 
 Use Node 24 LTS (see .nvmrc). Install the pinned lockfile with `npm ci`.
 

@@ -36,6 +36,7 @@ test("equivalent service navigation, legacy redirect and branded 404",async({pag
  await page.goto("/practice-areas/litigation");
  await page.locator(".header .language").click();
  await expect(page).toHaveURL(/\/en\/practice-areas\/litigation$/);
+ await page.setViewportSize({width:390,height:844});
  await page.locator(".header .menu-trigger").click();
  await expect(page.locator("dialog")).toBeVisible();
  await page.keyboard.press("Escape");
@@ -51,16 +52,17 @@ test("sitemap and robots",async({request})=>{
  const xml=await map.text();for(const route of routes)for(const locale of ["ar","en"] as const)expect(xml).toContain(siteOrigin+localHref(locale,route));
  const robots=await request.get("/robots.txt");expect(await robots.text()).toContain("Disallow: /");
 });
-test("hero expands on this browser",async({page})=>{
+test("cinematic hero scrolls naturally on this browser",async({page})=>{
  await page.goto("/");
- await page.waitForTimeout(900);
- const frame=page.locator(".hero-frame");
- const start=(await frame.boundingBox())!;
- await page.evaluate(()=>window.scrollTo(0,document.querySelector<HTMLElement>(".hero-track")!.offsetHeight-innerHeight));
- await page.waitForTimeout(700);
- expect((await frame.boundingBox())!.width).toBeGreaterThan(start.width);
- await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(700);
- expect((await frame.boundingBox())!.width).toBeCloseTo(start.width,0);
+ await page.waitForTimeout(1200);
+ const hero=page.locator(".cinematic-hero");
+ const start=(await hero.boundingBox())!;
+ expect(start.width).toBe(1440);
+ expect(start.height).toBeGreaterThanOrEqual(900);
+ await page.evaluate(()=>window.scrollTo(0,document.querySelector<HTMLElement>(".cinematic-hero")!.offsetHeight*1.05));
+ await expect(page.locator("#about-heading")).toBeInViewport();
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await expect(page.locator(".cinematic-cta")).toBeInViewport();
 });
 
 test("unique titles and descriptions within each language",()=>{for(const locale of ["ar","en"] as const){const metadata=routes.map(route=>routeMetadata(locale,route));expect(new Set(metadata.map(item=>item.title)).size).toBe(routes.length);expect(new Set(metadata.map(item=>item.description)).size).toBe(routes.length);}});
@@ -68,11 +70,10 @@ test("unique titles and descriptions within each language",()=>{for(const locale
 test("published contact endpoints and complete team roster in both languages",async({page})=>{
  for(const locale of ["ar","en"] as const){
   await page.goto(localHref(locale,"team"));
-  await expect(page.locator(".team-directory article")).toHaveCount(10);
-  await expect(page.locator(".partners article")).toHaveCount(2);
-  await expect(page.locator(".team-feature h2")).toHaveText("شاهر صالح القرشي");
-  await expect(page.locator(".team-feature-photo img")).toHaveAttribute("loading","eager");
-  await expect(page.locator(".team-feature-photo img")).toHaveAttribute("fetchpriority","high");
+  await expect(page.locator(".team-card")).toHaveCount(13);
+  await expect(page.locator(".team-card-portrait img")).toHaveCount(1);
+  await expect(page.locator(".team-card-portrait img")).toHaveAttribute("alt","شاهر صالح القرشي");
+  await expect(page.locator(".team-card-visual img[src*='emblem-gold.svg']")).toHaveCount(12);
   await page.goto(localHref(locale,"contact"));
   for(const phone of ["966544666106","966533672365"]){
    await expect(page.locator(`main a[href="tel:+${phone}"]`)).toHaveCount(1);

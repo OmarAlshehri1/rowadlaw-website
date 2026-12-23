@@ -5,15 +5,13 @@ export const content = {
     name: "شركة رواد النجاح للمحاماة",
     menu: "القائمة", close: "إغلاق", contact: "تواصل معنا", home: "الرئيسية",
     about: "عن الشركة", switchLabel: "English", switchHref: "/en", homeHref: "/",
-    heading: ["نجاحك يبدأ", "بقرارات قانونية", "صحيحة."],
+    heading: ["استشارات قانونية", "وتمثيل قانوني موثوق"],
     introduction: "للمحاماة والاستشارات القانونية والتوثيق",
     scroll: "اكتشف المزيد", location: "الطائف، المملكة العربية السعودية",
-    statement: "القانون أساسٌ نبني عليه الثقة.",
+    statement: "خبرة قانونية في خدمة عملائنا",
     body: "في شركة رواد النجاح، نعمل على حماية مصالح عملائنا وتقديم الاستشارات القانونية والتمثيل القانوني بمهنية ووضوح، وفق الأنظمة المعمول بها في المملكة العربية السعودية.",
     more: "تعرّف على الشركة", info: "نقدّم خدمات المحاماة والاستشارات القانونية والتوثيق للأفراد والشركات، انطلاقاً من التزامنا بالمهنية والشفافية والثقة.",
     address: "الطائف — شارع شبرا", phone: "اتصل بنا", skip: "انتقل إلى المحتوى",
-    photoAlt: "ميزان العدالة الذهبي أمام مكتب قانوني، يتداخل مع اسم شركة رواد النجاح",
-    officeAlt: "مكتب بتصميم خشبي دافئ", menuPhotoAlt: "مكتب يحمل شعار رواد النجاح",
   },
   en: {
     name: "Rowad Al-Najah Law Firm",
@@ -26,36 +24,34 @@ export const content = {
     body: "At Rowad Al-Najah, we work to protect our clients’ interests and provide legal advice and representation with professionalism and clarity, in accordance with the laws of Saudi Arabia.",
     more: "Get to know the firm", info: "We provide legal representation, consultations and authentication services to individuals and businesses, guided by professionalism, transparency and trust.",
     address: "Shubra Street, Taif", phone: "Call us", skip: "Skip to content",
-    photoAlt: "Warm office interior with the gold Rowad Law emblem",
-    officeAlt: "Warm wood-panelled office interior", menuPhotoAlt: "Office interior with the Rowad emblem",
   },
 } as const;
 
 export const homepage = {
   ar: {
-    services: "الخدمات القانونية", servicesHeading: "خبرة قانونية\nتواكب احتياجاتكم.", servicesIntro: "خدمات قانونية للأفراد والشركات، من التأسيس والتعاقد إلى التمثيل القانوني وتسوية المنازعات.",
+    services: "الخدمات القانونية", servicesHeading: "خدماتنا القانونية", servicesIntro: "خدمات قانونية للأفراد والشركات، من التأسيس والتعاقد إلى التمثيل القانوني وتسوية المنازعات.",
     allServices: "جميع مجالات الممارسة", hideServices: "عرض أقل",
-    approach: "منهجنا", approachHeading: "الوضوح في كل خطوة.", approachIntro: "نبدأ بفهم احتياجاتكم، ونبني عليها مساراً قانونياً واضحاً، ملتزمين بالمهنية والشفافية والثقة.",
+    approach: "طريقة عملنا", approachHeading: "طريقة عملنا", approachIntro: "خطوات بسيطة ومرنة تساعدك على الوصول إلى خدماتنا القانونية بسرعة وكفاءة، مع متابعة دقيقة لكل قضية لحماية حقوقك.",
     values: "المهنية · الشفافية · الثقة · التميز",
     steps: [
-      ["فهم الاحتياج", "التواصل الأولي والاستماع إلى تفاصيل المسألة القانونية."],
-      ["دراسة المسألة", "تقييم الوقائع والخيارات المتاحة ووضع المسار المناسب."],
-      ["التنفيذ والمتابعة", "العمل على المسار المتفق عليه ومتابعة مستجدات المسألة."]
+      ["اتصل بنا أو احجز استشارة", "تواصل معنا عبر الهاتف أو واتساب لتحديد موعد يناسبك، وتقييم احتياجاتك القانونية في استشارة أولية."],
+      ["تحليل قضيتك ووضع الخطة", "يقوم فريقنا القانوني بتحليل حالتك بدقة وتحديد الحلول القانونية الأنسب ووضع خطة عمل واضحة."],
+      ["تنفيذ ومتابعة الإجراءات", "نتولى الإجراءات القانونية نيابة عنك وفق نطاق العمل المتفق عليه، مع متابعة مستمرة للتفاصيل والمستجدات."]
     ],
-    team: "فريق العمل", teamHeading: "معكم في المسائل التي تهمكم.", teamIntro: "محامون ومستشارون قانونيون يعملون على تقديم الخدمات القانونية للأفراد والشركات.",
+    team: "فريق العمل", teamHeading: "فريق العمل", teamIntro: "محامون ومستشارون قانونيون يعملون على تقديم الخدمات القانونية للأفراد والشركات.",
     chair: "رئيس مجلس الإدارة ومحامٍ مرخص", partner: "شريك ومحامٍ مرخص", rosterNote: "أسماء وأدوار منشورة على الموقع الحالي.",
-    consult: "لنبدأ بالحديث.", consultBody: "تواصل معنا لمناقشة احتياجك القانوني وتحديد الخطوة المناسبة.", call: "اتصال هاتفي", whatsapp: "واتساب", office: "موقع المكتب", follow: "تابعونا", legal: "روابط قانونية", privacy: "سياسة الخصوصية", terms: "الشروط والأحكام",
+    consult: "تواصل معنا", consultBody: "تواصل معنا لمناقشة احتياجاتك القانونية وتحديد الخطوات المناسبة.", call: "اتصال هاتفي", whatsapp: "واتساب", office: "موقع المكتب", follow: "تابعونا", legal: "روابط قانونية", privacy: "سياسة الخصوصية", terms: "الشروط والأحكام",
     navigation: "التنقل", copyright: "شركة رواد النجاح للمحاماة والاستشارات القانونية", currentSite: "الموقع الحالي",
   },
   en: {
     services: "Legal services", servicesHeading: "Legal expertise\nfor your next step.", servicesIntro: "Legal services for individuals and businesses, from formation and contracts to representation and dispute resolution.",
     allServices: "All practice areas", hideServices: "Show less",
-    approach: "Our approach", approachHeading: "Clarity at every step.", approachIntro: "We begin by understanding your needs and establish a clear legal course, guided by professionalism, transparency and trust.",
+    approach: "How we work", approachHeading: "How we work", approachIntro: "Simple, flexible steps to access our legal services promptly and efficiently, with careful follow-up on each matter to protect your rights.",
     values: "Professionalism · Transparency · Trust · Excellence",
     steps: [
-      ["Understand the matter", "Initial contact and a discussion of the legal matter."],
-      ["Assess the options", "Review the facts and available options to establish an appropriate course."],
-      ["Act and follow up", "Work on the agreed course and follow developments in the matter."]
+      ["Call us or arrange a consultation", "Contact us by phone or WhatsApp to arrange a convenient time and assess your legal needs in an initial consultation."],
+      ["Analyse the matter and plan", "Our legal team carefully reviews the circumstances, identifies appropriate legal solutions and establishes a clear course of action."],
+      ["Act and follow up", "We handle procedures on your behalf within the agreed scope, with ongoing follow-up on details and developments."]
     ],
     team: "Our people", teamHeading: "Alongside you in the matters that count.", teamIntro: "Lawyers and legal consultants providing legal services to individuals and businesses.",
     chair: "Chairman and licensed lawyer", partner: "Partner and licensed lawyer", rosterNote: "Names shown in their published Arabic spelling. English role translations are provisional.",
@@ -65,18 +61,18 @@ export const homepage = {
 } as const;
 
 export const practices = [
-  {id:"litigation", ar:["التقاضي والتمثيل القانوني","التمثيل القانوني أمام الجهات القضائية ومتابعة المنازعات."], en:["Litigation and legal representation","Legal representation before judicial bodies and handling disputes."]},
-  {id:"companies", ar:["تأسيس الشركات","تأسيس الشركات وتسجيلها وإعداد اتفاقيات الشركاء."], en:["Company formation","Company formation, registration and partner agreements."]},
-  {id:"arbitration", ar:["التحكيم وتسوية المنازعات","دراسة خيارات التسوية والتحكيم والتفاوض."], en:["Arbitration and dispute resolution","Assessment of settlement, arbitration and negotiation options."]},
-  {id:"contracts", ar:["صياغة العقود والاتفاقيات","إعداد العقود والاتفاقيات ومراجعتها."], en:["Contracts and agreements","Drafting and reviewing contracts and agreements."]},
-  {id:"real-estate", ar:["العقارات وحجج الاستحكام","الخدمات القانونية المتعلقة بالعقارات والملكية."], en:["Real estate and title documentation","Legal services relating to real estate and property ownership."]},
-  {id:"family", ar:["الأحوال الشخصية","المسائل الأسرية والأحوال الشخصية والتركات."], en:["Personal status and family matters","Family, personal status and inheritance matters."]},
-  {id:"tax", ar:["الزكاة والضرائب","الاستشارات القانونية في مسائل الزكاة والضرائب."], en:["Zakat and taxation","Legal advice on zakat and taxation matters."]},
-  {id:"finance", ar:["الخدمات المصرفية والمالية","المسائل القانونية المرتبطة بالخدمات المصرفية والتمويل."], en:["Banking and finance","Legal matters relating to banking and finance."]},
-  {id:"ip", ar:["الملكية الفكرية","العلامات التجارية وبراءات الاختراع وحقوق المؤلف."], en:["Intellectual property","Trademarks, patents and copyright matters."]},
-  {id:"employment", ar:["العلاقات العمالية","العقود العمالية والمنازعات المرتبطة بالعمل."], en:["Employment and labour relations","Employment contracts and employment-related disputes."]},
-  {id:"government", ar:["العقود الحكومية","المسائل القانونية المتعلقة بالعقود الحكومية."], en:["Government contracts","Legal matters relating to government contracts."]},
-  {id:"debt", ar:["تحصيل الديون","المتابعة القانونية للمطالبات وتحصيل الديون."], en:["Debt recovery","Legal follow-up of claims and debt recovery."]},
+  {id:"litigation", ar:["التقاضي والتمثيل القانوني","تمثيل العملاء أمام المحاكم والهيئات القضائية بكافة أنواع الدعاوى، مع تقديم استراتيجيات قانونية لحماية الحقوق والسعي لتحقيق أفضل النتائج الممكنة."], en:["Litigation and legal representation","Representation before courts and judicial bodies across all types of proceedings, with legal strategies to protect rights and pursue the best possible outcomes."]},
+  {id:"companies", ar:["تأسيس الشركات","تقديم الدعم القانوني الشامل في تأسيس الشركات بأنواعها المختلفة، صياغة عقود الشركاء، تسجيل الشركات وفق الأنظمة، والتوافق مع متطلبات الجهات الرسمية."], en:["Company formation","Comprehensive support with formation of different company types, drafting partner agreements, registration under applicable regulations and compliance with official requirements."]},
+  {id:"arbitration", ar:["التحكيم وتسوية المنازعات","معالجة النزاعات التجارية والمالية عبر إجراءات التحكيم أو التسويات الودية، مع الالتزام بالقوانين المحلية والدولية وحماية مصالح العملاء."], en:["Arbitration and dispute resolution","Resolving commercial and financial disputes through arbitration or amicable settlements in accordance with local and international laws and clients’ interests."]},
+  {id:"contracts", ar:["صياغة العقود والاتفاقيات","إعداد ومراجعة العقود التجارية والمالية بدقة، لحماية مصالح العملاء وتقليل المخاطر القانونية المحتملة."], en:["Contracts and agreements","Careful drafting and review of commercial and financial agreements to protect client interests and reduce potential legal risks."]},
+  {id:"real-estate", ar:["العقارات وحجج الاستحكام","خدمات متخصصة في تسجيل العقارات، استخراج حجج الاستحكام، تقسيم التركات، ومتابعة الإجراءات القانونية المتعلقة بالملكية العقارية."], en:["Real estate and title documentation","Specialist real estate registration, obtaining title documentation, estate division and follow-up on legal procedures concerning property ownership."]},
+  {id:"family", ar:["الأحوال الشخصية","معالجة قضايا الأحوال الشخصية مثل الزواج والطلاق والإرث، مع حماية حقوق الأفراد والعائلات وفق الأنظمة الشرعية والقانونية."], en:["Personal status and family matters","Personal status matters including marriage, divorce and inheritance, with protection of individual and family rights under applicable Sharia and legal regulations."]},
+  {id:"tax", ar:["الزكاة والضرائب","استشارات قانونية متخصصة في الزكاة والضرائب، مع الالتزام بالأنظمة المحلية والدولية وتقديم حلول لتخفيف الالتزامات المالية بطرق قانونية."], en:["Zakat and taxation","Specialist legal advice on zakat and taxation, compliance with domestic and international regulations and lawful options to reduce financial obligations."]},
+  {id:"finance", ar:["الخدمات المصرفية والمالية","استشارات قانونية في التمويل والبنوك والصناديق الاستثمارية والمشتقات المالية الإسلامية، وفق القوانين واللوائح المعمول بها."], en:["Banking and finance","Legal advice on financing, banking, investment funds and Islamic financial derivatives in accordance with applicable laws and regulations."]},
+  {id:"ip", ar:["الملكية الفكرية","حماية الابتكارات والإبداعات من خلال تسجيل العلامات التجارية وبراءات الاختراع وحقوق التأليف والنشر، مع تقديم حلول قانونية لحفظ حقوق العملاء."], en:["Intellectual property","Protection of innovation and creativity through trademark, patent and copyright registration and legal solutions to safeguard clients’ rights."]},
+  {id:"employment", ar:["العلاقات العمالية","حلول متكاملة في قضايا العمل، صياغة عقود الموظفين، تسوية النزاعات العمالية، والتوافق مع اللوائح والقوانين المحلية."], en:["Employment and labour relations","Integrated support on labour matters, preparing employee contracts, resolving employment disputes and compliance with local laws and regulations."]},
+  {id:"government", ar:["العقود الحكومية","صياغة ومراجعة العقود المبرمة مع الجهات الحكومية، مع مراعاة مطابقتها للأنظمة والقوانين وحماية مصالح العملاء في التعاملات الرسمية."], en:["Government contracts","Drafting and review of contracts with government bodies, compliance with applicable legislation and protection of clients’ interests in official transactions."]},
+  {id:"debt", ar:["تحصيل الديون","تقديم خدمات قانونية شاملة لتحصيل المستحقات المالية من الأفراد والشركات بكفاءة، مع متابعة الإجراءات القانونية ذات الصلة."], en:["Debt recovery","Comprehensive legal services for efficient recovery of financial dues from individuals and companies, including follow-up on relevant legal procedures."]},
 ] as const;
 
 export const phones = ["966544666106","966533672365"] as const;

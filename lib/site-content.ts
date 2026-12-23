@@ -1,4 +1,5 @@
 import type { PracticeId } from "./routes";
+import { firmProfile } from "./home-content";
 
 type Detail = { ar: { intro: string; scope: readonly string[] }; en: { intro: string; scope: readonly string[] }; related: readonly PracticeId[] };
 export const practiceDetails: Record<PracticeId, Detail> = {
@@ -28,23 +29,23 @@ export const people = [
 
 export const pageContent = {
  ar:{
-  aboutTitle:"شركة رواد النجاح.\nثقة تُبنى بالمهنية.", aboutIntro:"شركة سعودية للمحاماة والاستشارات القانونية والتوثيق، تقدم خدماتها القانونية للأفراد والشركات من مقرها في الطائف.",
-  mission:"رسالتنا", missionText:"تقديم الخدمات القانونية بفعالية وشفافية لحماية حقوق العملاء ومصالحهم، مع الالتزام بأخلاقيات المهنة.",
-  vision:"رؤيتنا", visionText:"أن نكون شريكاً قانونياً موثوقاً في المنطقة، وأن نسهم في بناء مجتمع أكثر عدلاً ووعياً بالأنظمة من خلال خدمات مبتكرة ومهنية.",
-  values:"قيمنا", valuesText:"المهنية، الشفافية، الثقة، التميز، الأمانة، الاحترام والتطوير المستمر.",
-  practicesTitle:"مسارات قانونية\nتواكب احتياجاتكم.", practicesIntro:"اثنا عشر مجالاً من الخدمات القانونية تغطي احتياجات الأفراد والأعمال، من تأسيس الشركات إلى التقاضي وتسوية المنازعات.",
-  teamTitle:"فريقنا القانوني.", teamIntro:"محامون ومستشارون يعملون على تقديم الخدمات القانونية للأفراد والشركات، من خلال خبراتهم والتزامهم بالمهنية.",
+  aboutTitle:"عن شركة رواد النجاح", aboutIntro:"شركة سعودية للمحاماة والاستشارات القانونية والتوثيق، تقدم خدماتها القانونية للأفراد والشركات من مقرها في الطائف.",
+  mission:"رسالتنا", missionText:firmProfile.ar.mission[1],
+  vision:"رؤيتنا", visionText:firmProfile.ar.vision[1],
+  values:"قيمنا", valuesText:firmProfile.ar.values[1],
+  practicesTitle:"الخدمات القانونية", practicesIntro:"نقدم لعملائنا مجموعة متكاملة من الخدمات القانونية المصممة لتلبية احتياجات الأفراد والشركات، مع التركيز على الجودة والاحترافية وحماية حقوق العملاء وفق الأنظمة المحلية والدولية.",
+  teamTitle:"فريق العمل", teamIntro:"فريقنا يتكون من محامين متخصصين بخبرة واسعة، ملتزمين بتقديم خدمات قانونية متميزة وحماية حقوق عملائنا بكل احترافية ومصداقية.",
   leadership:"قيادة الشركة", lawyers:"الفريق القانوني والإداري",
-  contactTitle:"الحديث بداية\nالطريق.", contactIntro:"تواصل معنا لمناقشة مسألتك القانونية وتحديد الخطوة المناسبة. يمكنك الاتصال هاتفياً أو التواصل عبر واتساب.",
+  contactTitle:"تواصل معنا", contactIntro:"تواصل معنا لمناقشة احتياجاتك القانونية وتحديد الخطوات المناسبة. يمكنك الاتصال هاتفياً أو التواصل عبر واتساب.",
   consult:"اطلب استشارة قانونية", contactLink:"تواصل مع الفريق", scope:"نطاق الخدمات", related:"مجالات ذات صلة", back:"جميع الخدمات القانونية", details:"استكشف المجال", fullTeam:"تعرّف على فريق العمل", directions:"الاتجاهات إلى المكتب", policyIntro:"النص العربي المنشور في الموقع السابق للشركة، محفوظ للمراجعة قبل الإطلاق.", notFound:"الصفحة غير موجودة", notFoundBody:"يمكنك العودة إلى الصفحة الرئيسية أو تصفح خدماتنا القانونية.",
  },
  en:{
   aboutTitle:"Rowad Al-Najah.\nBuilt on trust.", aboutIntro:"A Saudi law, legal consultations and authentication firm providing legal services to individuals and businesses from its office in Taif.",
-  mission:"Our mission", missionText:"Provide efficient and transparent legal support to protect clients’ rights and interests, guided by professional ethics.",
-  vision:"Our vision", visionText:"Be a trusted regional legal partner and contribute to a more just and legally aware society through innovative, professional services.",
-  values:"Our values", valuesText:"Professionalism, transparency, trust, excellence, integrity, respect and continuous development.",
-  practicesTitle:"Legal expertise\nfor every next step.", practicesIntro:"Twelve legal service areas for individuals and businesses, from company formation to litigation and dispute resolution.",
-  teamTitle:"Our legal team.", teamIntro:"Lawyers and legal consultants providing legal services to individuals and businesses, guided by their experience and commitment to professionalism.",
+  mission:"Our mission", missionText:firmProfile.en.mission[1],
+  vision:"Our vision", visionText:firmProfile.en.vision[1],
+  values:"Our values", valuesText:firmProfile.en.values[1],
+  practicesTitle:"Legal expertise\nfor every next step.", practicesIntro:"A comprehensive range of legal services designed for individuals and businesses, focusing on quality, professionalism and protecting clients’ rights under domestic and international regulations.",
+  teamTitle:"Our legal team.", teamIntro:"Our team comprises specialist lawyers with extensive experience, committed to providing distinguished legal services and protecting clients’ rights with professionalism and integrity.",
   leadership:"Firm leadership", lawyers:"Legal and administrative team",
   contactTitle:"Every matter starts\nwith a conversation.", contactIntro:"Contact us to discuss your legal matter and the appropriate next step. You can call us or get in touch through WhatsApp.",
   consult:"Request a legal consultation", contactLink:"Speak with our team", scope:"Scope of services", related:"Related practice areas", back:"All legal services", details:"Explore this practice", fullTeam:"Meet the full team", directions:"Directions to the office", policyIntro:"English translation of the previously published Arabic document, prepared for owner and legal review before launch.", notFound:"Page not found", notFoundBody:"Return to the homepage or explore our legal services.",

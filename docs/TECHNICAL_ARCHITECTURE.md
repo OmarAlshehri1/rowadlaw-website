@@ -8,7 +8,7 @@ Two localized root layouts supply the Arabic primary origin and the `/en` equiva
 
 ## Motion, accessibility and assets
 
-GSAP scroll-triggered native sticky hero, responsive source art direction and editorial reveals use narrowly scoped client code, clean up on unmount and honor reduced motion. Locale scroll restoration uses optional session storage and gracefully continues if blocked. Keyboard skip links focus main landmarks, menu uses a native dialog, and semantic headings and image alternatives are localized. Images use compact source derivatives and Next's local responsive optimizer. Fonts are self-hosted.
+The cinematic hero uses the owner-approved full-bleed original photograph, with responsive desktop and mobile crop and content positioning, native page scrolling, CSS line-mask entrance and subtle GSAP scroll-driven photo and type movement. The desktop navigation exposes all five primary destinations while narrow screens use the accessible dialog. Almarai is self-hosted for Arabic; English uses Instrument Serif and IBM Plex Sans. Responsive composition and editorial reveals use narrowly scoped client code, clean up on unmount and honor reduced motion. Locale scroll restoration uses optional session storage and gracefully continues if blocked. Keyboard skip links focus main landmarks, menu uses a native dialog, and semantic headings and image alternatives are localized. Images use compact source derivatives and Next's local responsive optimizer. Fonts are self-hosted.
 
 ## Security and preview
 
@@ -17,3 +17,5 @@ Preview builds use noindex/nofollow metadata, X-Robots-Tag and a crawl-disallowi
 ## Quality and release
 
 Use npm ci, ESLint, TypeScript, production build, full Playwright with Chromium/Firefox/WebKit, axe, dependency and secret checks, and Lighthouse. Review actual physical devices and assistive technologies during protected staging. Lab measurements supplement real-world data. CI uses read-only permissions and pinned actions on Node 24. See README.md and the production launch blockers, Vercel and DNS guides. Only authorized cutover enables indexing, after backups and owner/legal review.
+
+The gold emblem uses a traced vector silhouette of the supplied standalone brand mark, a shallow CSS extrusion with metallic shading, and a static vector fallback on mobile and in reduced-motion mode. The homepage uses the four owner-confirmed achievement values and the team directory renders all 13 documented members, with the verified chairman portrait and the original emblem for other members.
